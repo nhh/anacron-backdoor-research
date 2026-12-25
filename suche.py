@@ -15,7 +15,7 @@ Benötigt Python >= 3.14 (zstd in der Standardbibliothek), sonst nichts.
 Der Fortschritt steht in suche.db; ein erneuter Aufruf setzt dort fort.
 """
 import argparse, base64, bz2, gzip, hashlib, http.client, io, json, lzma, os
-import sqlite3, sys, tarfile, threading, time, urllib.error, urllib.request
+import sqlite3, sys, tarfile, threading, time, urllib.error, urllib.request, zlib
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
@@ -100,7 +100,7 @@ def entpacke(b):
         return None
     try:
         return f.read(MAX_INNEN)
-    except (OSError, EOFError, lzma.LZMAError, ValueError):
+    except (OSError, EOFError, lzma.LZMAError, zlib.error, ValueError):
         return None
 
 
@@ -368,6 +368,7 @@ def selbsttest(_):
         "gzip": (gzip.compress(payload), True),
         "tar.gz": (gzip.compress(innen.getvalue()), True),
         "negativ": (b"D" * 9000, False),
+        "gzip-daten-kaputt": (gzip.compress(b"")[:10] + b"\xff" * 50, False),
         "leer-gzip-kaputt": (b"\x1f\x8b" + b"kaputt" * 9, False),
     }
 

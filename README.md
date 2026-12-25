@@ -100,7 +100,18 @@ As of 25 December 2026: **payload not found.**
 | Software Heritage, by SHA-256 | unknown |
 | CIRCL hashlookup, by SHA-256 | unknown |
 | Positive control: anacron 2.3-53 from snapshot.debian.org | backdoor key detected |
-| 4,207 smallest packages from Debian sid that differ from trixie | no match |
+| 53,099 packages from Debian sid (`main`, `amd64`), about 2.26 million files, 7.5 GB | no match |
+
+The selection consists of the 63,735 sid packages that are not already in trixie
+in identical form. They are scanned from smallest to largest, so everything up to
+about 1 MB is done (83 % of the selection by count). The remaining 10,636 larger
+packages, 142.5 GB, have **not** been scanned.
+
+The scan also looks for the path `/tmp/anacron-` and for the backdoor key as Base64,
+hex and raw bytes. Among the scanned sid packages only anacron itself contains any
+of them: the fixed version 2.3-53.1 still uses that path for its normal temporary
+files. So there is no sign so far of a second package that drops the payload. A path
+or key that is assembled at run time or encrypted would not show up.
 
 ### Limits
 
