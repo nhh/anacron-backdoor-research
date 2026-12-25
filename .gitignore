@@ -1,0 +1,4 @@
+suche.db*
+__pycache__/
+*.patch
+*.log
